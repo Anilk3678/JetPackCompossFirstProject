@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name" translatable="false">JetPackCompossFirstProject</string>
+    <string name="my">Hello from Studio!</string>
+</resources>

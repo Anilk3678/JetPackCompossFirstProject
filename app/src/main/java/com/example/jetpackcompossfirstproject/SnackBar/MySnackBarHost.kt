@@ -1,0 +1,62 @@
+package com.example.jetpackcompossfirstproject.SnackBar
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDefaults
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import kotlinx.coroutines.launch
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+fun MySnackBarHost() {
+
+
+    // For SnackBarHost State
+    val snackBarHostState = remember { SnackbarHostState() }
+
+    //For Coroutine Scope
+    val scope = rememberCoroutineScope()
+
+    Scaffold(
+        snackbarHost = { SnackbarHost(snackBarHostState)}
+    ){ innerPadding ->
+        Column(
+            modifier = Modifier.fillMaxSize().padding(innerPadding),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Button(
+                onClick = {
+                    scope.launch {
+                        snackBarHostState.showSnackbar(
+                            message = "This is Snackbar",
+                            actionLabel = "Undo",
+                            duration = SnackbarDuration.Long
+
+                        )
+
+                    }
+
+                }
+            ) {
+                Text("For SnackBar")
+            }
+        }
+    }
+
+}
